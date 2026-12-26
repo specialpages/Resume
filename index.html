@@ -265,11 +265,11 @@ $('[data-tabs]').forEach(t=>{
   b.forEach((x,i)=>x.onclick=()=>{b.forEach((y,j)=>y.setAttribute('aria-pressed',i===j));p.forEach((y,j)=>y.hidden=i!==j)});
 });
 const pfp=document.querySelector('.pfp'),pics=[...pfp.children];let n=0;
-setInterval(()=>{
+function rotateProfile(){
   pfp.classList.remove('glitch');void pfp.offsetWidth;pfp.classList.add('glitch');
   pics[n].classList.remove('on');n=(n+1)%pics.length;pics[n].classList.add('on');
   setTimeout(()=>pfp.classList.remove('glitch'),700);
-},2000);
+}
 // Name scramble
 const names=['Tauqeer','Maverick'];
 const glyphs='アカサタナモワラキムチセ01#~^<>/\\';
@@ -291,7 +291,7 @@ function scramble(){
     if(t>=steps){clearInterval(id);who.textContent=to}
   },60);
 }
-setInterval(scramble,4000);
+setInterval(()=>{rotateProfile();scramble()},3000);
 const m=document.getElementById('menu'),mb=document.getElementById('mbtn');
 const show=o=>{m.hidden=!o;mb.textContent=o?'✕':'☰';mb.setAttribute('aria-expanded',o)};
 mb.onclick=()=>show(m.hidden);m.onclick=()=>show(false);
