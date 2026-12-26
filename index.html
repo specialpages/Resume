@@ -121,6 +121,11 @@ h1.title{text-transform:none;text-align:left;margin:32px 0 18px}
 .project-card{padding:16px;border-radius:22px;background:color-mix(in srgb,var(--bg) 82%,var(--soft));}
 .project-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#38bdf8,#818cf8,#c084fc);opacity:.8}
 .project-card .shot{min-height:184px;margin:0 0 18px;border-radius:16px;font-size:2.15rem;text-shadow:0 3px 18px rgba(0,0,0,.3)}
+.project-card .project-preview{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s ease;filter:saturate(1.04)}
+.project-card .shot-title{position:relative;z-index:1;padding:9px 16px;border-radius:12px;background:rgba(10,12,22,.48);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);color:#fff}
+.project-card:hover .project-preview{transform:scale(1.06)}
+.project-card .shot:has(.project-preview)::before,.project-card .shot:has(.project-preview)::after{z-index:-1}
+
 .project-card .shot::before{width:230px;height:230px}
 .project-card .shot::after{width:155px;height:155px}
 .project-card:hover .shot::before{transform:translate(-28px,22px) scale(1.08)}
@@ -323,13 +328,13 @@ document.getElementById('theme').onclick=()=>{
 
 // Your projects: the counts at the top are worked out from this list
 const projects=[
- {name:'Orders',text:'Official Orders website.',tags:['Official Website'],site:'https://specialpages.github.io/orders/',code:''},
- {name:'Just Because',text:'Website project by SpecialPages.',tags:['Website'],site:'https://specialpages.github.io/Just-because-/',code:''},
- {name:'Until Always',text:'Website project by SpecialPages.',tags:['Website'],site:'https://specialpages.github.io/Until-Always/',code:''},
- {name:'Fuzzy Octo',text:'Website project by SpecialPages.',tags:['Website'],site:'https://specialpages.github.io/fuzzy-octo/',code:''},
- {name:'Anime Style',text:'Website project by SpecialPages.',tags:['Website'],site:'https://specialpages.github.io/anime-style-/',code:''},
- {name:'Scrapbook Style',text:'Website project by SpecialPages.',tags:['Website'],site:'https://specialpages.github.io/Scrapbook-style-/',code:''},
- {name:'Anniversary',text:'Website project by SpecialPages.',tags:['Website'],site:'https://specialpages.github.io/anniversary/',code:''},
+ {name:'Orders',text:'Official Orders website.',tags:['Official Website'],site:'https://specialpages.github.io/orders/',image:'https://raw.githubusercontent.com/specialpages/orders/main/p/cake.jpg',code:''},
+ {name:'Just Because',text:'A personal interactive website experience.',tags:['Website'],site:'https://specialpages.github.io/Just-because-/',image:'https://raw.githubusercontent.com/specialpages/Just-because-/main/photo.jpg',code:''},
+ {name:'Until Always',text:'A personal memory website experience.',tags:['Website'],site:'https://specialpages.github.io/Until-Always/',image:'https://raw.githubusercontent.com/specialpages/Until-Always/main/photo1.jpg',code:''},
+ {name:'Fuzzy Octo',text:'A creative interactive website experience.',tags:['Website'],site:'https://specialpages.github.io/fuzzy-octo/',image:'https://raw.githubusercontent.com/specialpages/fuzzy-octo/main/hero.jpg',code:''},
+ {name:'Anime Style',text:'An anime-inspired interactive website experience.',tags:['Website'],site:'https://specialpages.github.io/anime-style-/',image:'https://raw.githubusercontent.com/specialpages/anime-style-/main/hero.jpg',code:''},
+ {name:'Scrapbook Style',text:'A scrapbook-inspired memory website.',tags:['Website'],site:'https://specialpages.github.io/Scrapbook-style-/',image:'https://raw.githubusercontent.com/specialpages/Scrapbook-style-/main/photo-memory.jpg',code:''},
+ {name:'Anniversary',text:'A celebration and memories website.',tags:['Website'],site:'https://specialpages.github.io/anniversary/',image:'https://raw.githubusercontent.com/specialpages/anniversary/main/hero.jpg',code:''},
  {name:'SpecialPages',text:'Official SpecialPages website.',tags:['Official Website'],site:'https://specialpages.in',code:''}
 ];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
@@ -354,8 +359,10 @@ const q=document.getElementById('q'),list=document.getElementById('plist');
 function draw(){
   const f=q.value.trim().toLowerCase();list.textContent='';
   projects.filter(p=>(p.name+p.text+p.tags.join(' ')).toLowerCase().includes(f)).forEach(p=>{
-    const c=el('article','card project-card'),visual=el('div','shot',p.name),tags=el('div','tags'),acts=el('div','acts');
+    const c=el('article','card project-card'),visual=el('div','shot'),tags=el('div','tags'),acts=el('div','acts');
     visual.setAttribute('aria-hidden','true');
+    if(p.image){const img=el('img','project-preview');img.src=p.image;img.alt=p.name+' website preview';img.loading='lazy';img.decoding='async';visual.append(img)}
+    const previewTitle=el('span','shot-title',p.name);visual.append(previewTitle);
     p.tags.forEach(t=>tags.append(el('span','',t)));
     [['Website',p.site],['Source',p.code]].forEach(([t,u])=>{if(u){const a=el('a','',t);a.href=u;a.target='_blank';a.rel='noopener noreferrer';acts.append(a)}});
     c.append(visual,el('h3','',p.name),el('p','',p.text),tags,acts);list.append(c);
