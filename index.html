@@ -139,16 +139,6 @@ h1.title{text-transform:none;text-align:left;margin:32px 0 18px}
 @media(prefers-reduced-motion:reduce){.experience-panel .job{animation:none}.experience-panel .logo,.experience-tabs button{transition:none}}
 
 
-/* Strong, clearly visible timeline rail and milestone connectors */
-.experience-panel .job{position:relative;isolation:isolate;}
-.experience-panel .job::before{content:""!important;display:block!important;position:absolute!important;z-index:0!important;left:29px!important;top:0!important;bottom:-2px!important;width:3px!important;height:auto!important;background:linear-gradient(180deg,#60a5fa 0%,#8b5cf6 55%,#38bdf8 100%)!important;opacity:.9!important;border-radius:99px!important;}
-.experience-panel .job:first-child::before{top:30px!important;}
-.experience-panel .job:last-child::before{bottom:calc(100% - 30px)!important;display:block!important;}
-.experience-panel .job .logo{position:relative!important;z-index:2!important;}
-.experience-panel .job>div:last-child{position:relative;z-index:1;}
-.experience-panel .job:not(:last-child)::after{content:"";position:absolute;z-index:1;left:24px;top:34px;width:13px;height:13px;border-radius:50%;background:#60a5fa;border:3px solid var(--bg);box-shadow:0 0 0 1px #60a5fa;}
-@media(max-width:380px){.experience-panel .job::before{left:23px!important}.experience-panel .job:not(:last-child)::after{left:18px}}
-
 /* Project showcase refinement */
 #plist{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:900px;margin-inline:auto}
 .project-card{padding:0!important;border-radius:22px!important;background:#0c0d13!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:0 14px 36px rgba(0,0,0,.2);overflow:hidden}
