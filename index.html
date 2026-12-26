@@ -78,7 +78,8 @@ h1.title{text-transform:none;text-align:left;margin:32px 0 18px}
 .lead{color:var(--muted);font-size:1.15rem}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:36px 0}
 .stats>div{border:1px solid var(--line);border-radius:22px;padding:22px 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.stats strong{font-size:2rem;margin-top:10px}.stats span{color:var(--muted)}
+.stats strong{font-size:2rem;margin-top:10px;font-variant-numeric:tabular-nums;transition:transform .25s ease,opacity .25s ease}.stats>div{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}.stats>div:hover{transform:translateY(-4px);border-color:var(--muted);box-shadow:0 12px 28px rgba(0,0,0,.12)}.stats span{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.stats strong,.stats>div{transition:none}.stats>div:hover{transform:none}}
 .search{display:flex;gap:10px;margin-bottom:18px}
 .search input{flex:1;min-width:0;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .search button{background:var(--soft);padding:0 16px}
@@ -270,7 +271,23 @@ const projects=[
  {name:'Personalized birthday and occasion websites',text:'Websites made for birthdays and special occasions.',tags:['Websites','Occasions'],site:'',code:''}
 ];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
-$('[data-stat]').forEach(e=>e.textContent={total:projects.length,ventures:2,ebooks:1,services:4}[e.dataset.stat]);
+const statValues={total:projects.length,ventures:2,ebooks:1,services:4};
+const statNodes=[...document.querySelectorAll('[data-stat]')];
+function animateStats(){
+  if(!statNodes.length)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  statNodes.forEach(node=>{
+    const target=statValues[node.dataset.stat]||0;
+    if(reduced){node.textContent=target;return}
+    const start=performance.now(),duration=900;
+    function tick(now){const p=Math.min(1,(now-start)/duration);node.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)}
+    requestAnimationFrame(tick);
+  });
+}
+let statsPlayed=false;
+function checkStats(){if(statsPlayed)return;const page=document.querySelector('[data-view="projects"]');if(page&&!page.hidden){statsPlayed=true;animateStats()}}
+const statsObserver=new MutationObserver(checkStats);const projectsPage=document.querySelector('[data-view="projects"]');if(projectsPage)statsObserver.observe(projectsPage,{attributes:true,attributeFilter:['hidden']});
+checkStats();
 const q=document.getElementById('q'),list=document.getElementById('plist');
 function draw(){
   const f=q.value.trim().toLowerCase();list.textContent='';
