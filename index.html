@@ -317,9 +317,8 @@ function draw(){
     c.append(visual,el('h3','',p.name),el('p','',p.text),tags,acts);list.append(c);
   });
   if(!list.children.length)list.append(el('p','lead','No projects found.'));
-  if(typeof prepareReveals==='function')prepareReveals(list);
 }
-q.oninput=draw;document.getElementById('clr').onclick=()=>{q.value='';draw()};draw();
+q.oninput=()=>{draw();prepareReveals(list)};document.getElementById('clr').onclick=()=>{q.value='';draw();prepareReveals(list)};draw();
 // Scroll reveals for cards and content blocks. New project cards are observed after each search.
 const revealSelector='.pfp,.links,.seg,.skill,.box,.job,.card,.certificate-card,.stats>div,main>h2,main>.lead';
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
