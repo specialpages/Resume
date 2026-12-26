@@ -54,6 +54,13 @@ h3{margin:0;font-size:1.15rem}
 .card{border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:12px}
 .card p{margin:6px 0;color:var(--muted)}
 footer{overflow-wrap:anywhere;text-align:center}
+.certificate-gallery{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.certificate-card{border:1px solid var(--line);border-radius:18px;padding:12px;overflow:hidden}
+.certificate-card a{display:block}
+.certificate-card img{display:block;width:100%;height:auto;aspect-ratio:1.414/1;object-fit:contain;background:var(--soft);border-radius:12px}
+.certificate-card h3{margin:12px 4px 2px}
+.certificate-card p{margin:0 4px 4px;color:var(--muted)}
+@media(min-width:520px){.certificate-gallery{grid-template-columns:1fr 1fr}.certificate-card:first-child{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.pfp>*{transition:none}html{scroll-behavior:auto}}
 .links svg,.place svg,footer p svg{vertical-align:-3px}
 [data-view][hidden]{display:none}
@@ -153,6 +160,29 @@ h1.title{text-transform:none;text-align:left;margin:32px 0 18px}
 <div class="card"><h3>Founded Zenvora Digital</h3><p>Digital products and marketing resources.</p></div>
 <div class="card"><h3>50 AI Marketing Plays</h3><p>Developed the ebook and worked on its sales website.</p></div>
 <div class="card"><h3>Order management website</h3><p>With payment tracking, admin dashboards and order status.</p></div>
+<div class="certificate-gallery" aria-label="Certificates">
+  <article class="certificate-card">
+    <a href="assets/certificates/codealpha.jpg" target="_blank" rel="noopener">
+      <img src="assets/certificates/codealpha.jpg" alt="CodeAlpha Frontend Development Internship certificate" loading="lazy">
+    </a>
+    <h3>Frontend Development Internship</h3>
+    <p>CodeAlpha · June 2025</p>
+  </article>
+  <article class="certificate-card">
+    <a href="assets/certificates/programming-hub.jpg" target="_blank" rel="noopener">
+      <img src="assets/certificates/programming-hub.jpg" alt="Programming Hub Bulma CSS certification" loading="lazy">
+    </a>
+    <h3>Bulma CSS Certification</h3>
+    <p>Programming Hub</p>
+  </article>
+  <article class="certificate-card">
+    <a href="assets/certificates/sololearn.jpg" target="_blank" rel="noopener">
+      <img src="assets/certificates/sololearn.jpg" alt="Sololearn Web Development certificate" loading="lazy">
+    </a>
+    <h3>Web Development</h3>
+    <p>Sololearn · October 2025</p>
+  </article>
+</div>
 </main>
 <main data-view="components" hidden>
 <h1 class="title">my<br>components.</h1>
