@@ -217,7 +217,7 @@ $('[data-tabs]').forEach(t=>{
 const pics=[...document.querySelector('.pfp').children];let n=0;
 setInterval(()=>{pics[n].classList.remove('on');n=(n+1)%pics.length;pics[n].classList.add('on')},4000);
 // Name scramble
-const names=['Tauqeer','Tauqeer']; // second name: your nickname
+const names=['Tauqeer'];
 const glyphs='アカサタナモワラキムチセ01#~^<>/\\';
 const who=document.getElementById('who');let k=0;
 function scramble(){
