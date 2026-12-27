@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}.next{grid-column:1/-1;margin:8px 0 0;color:var(--muted)}
 summary{cursor:pointer}summary h3{display:inline}
+.project-passcode{display:inline-block;margin:4px 0 10px;color:var(--muted);font-size:.78rem;letter-spacing:.02em}
 </style>
 <title>Tauqeer Rafiq Dar</title>
 <meta name="claude:search" content="The personal portfolio of Tauqeer Rafiq Dar, entrepreneur and website developer in Kashmir, founder of SpecialPages and Zenvora Digital. Dark page with a changing profile picture, skills tabs, experience timeline, projects and contact details.">
@@ -478,7 +479,7 @@ const projects=[
  {name:'Until Always',text:'A personal memory website experience.',tags:['Memory Website'],site:'https://specialpages.github.io/Until-Always/',image:'assets/projects/until-always.jpg'},
  {name:'Fuzzy Octo',text:'A playful creative interactive website experience.',tags:['Creative Website'],site:'https://specialpages.github.io/fuzzy-octo/',image:'assets/projects/fuzzy-octo.jpg'},
  {name:'Anime Style',text:'An anime-inspired interactive website experience.',tags:['Anime Inspired'],site:'https://specialpages.github.io/anime-style-/',image:'assets/projects/anime-style.jpg'},
- {name:'Scrapbook Style',text:'A digital scrapbook with notes, photos and memories.',tags:['Scrapbook'],site:'https://specialpages.github.io/Scrapbook-style-/',image:'assets/projects/scrapbook.jpg'},
+ {name:'Scrapbook Style',text:'A digital scrapbook with notes, photos and memories.',tags:['Scrapbook'],site:'https://specialpages.github.io/Scrapbook-style-/',image:'assets/projects/scrapbook.jpg',passcode:'1408'},
  {name:'Anniversary',text:'A celebration and memories website.',tags:['Celebration'],site:'https://specialpages.github.io/anniversary/',image:'assets/projects/anniversary.jpg'},
  {name:'SpecialPages',text:'My official creative brand and services website.',tags:['Official Website'],site:'https://specialpages.in',image:'assets/projects/specialpages.jpg'}
 ];
@@ -510,7 +511,7 @@ function draw(){
     const shade=el('div','project-shade'),title=el('h3','project-title',p.name),open=el('span','project-open','↗');visual.append(open);
     p.tags.forEach(t=>tags.append(el('span','',t)));
     const a=el('a','project-visit','View Website  →');a.href=p.site;a.target='_blank';a.rel='noopener noreferrer';acts.append(a);
-    c.append(visual,title,el('p','project-description',p.text),tags,acts);list.append(c);
+    c.append(visual,title,el('p','project-description',p.text));if(p.passcode){const code=el('small','project-passcode','Passcode: '+p.passcode);c.append(code)}c.append(tags,acts);list.append(c);
   });
   if(!list.children.length)list.append(el('p','lead','No projects found.'));
 }
