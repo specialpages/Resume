@@ -211,6 +211,11 @@ details[open] .more{display:none}
 .step{display:flex;gap:14px;align-items:flex-start}
 .step>b{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#15803d;color:#fff}
 .feedback{text-align:center}.stars{color:#f59e0b!important;font-size:1.4rem;letter-spacing:4px}
+/* smooth scrolling on phones */
+.reveal,.reveal.is-visible{opacity:1;transform:none;transition:none}
+body::before{animation:none;inset:0}
+#who{height:1.05em;line-height:1.05;overflow:hidden}
+@media(hover:none){.card:hover,.project-card:hover,.certificate-card:hover,.links a:hover,.stats>div:hover{transform:none;box-shadow:none}}
 </style>
 <div class="wrap">
 <header>
@@ -432,7 +437,7 @@ function scramble(){
     if(t>=steps){clearInterval(id);who.textContent=to}
   },60);
 }
-setInterval(()=>{rotateProfile();scramble()},3000);
+setInterval(()=>{const r=pfp.getBoundingClientRect();if(document.hidden||!r.height||r.bottom<-250)return;rotateProfile();scramble()},3000);
 const m=document.getElementById('menu'),mb=document.getElementById('mbtn');
 const show=o=>{m.hidden=!o;mb.textContent=o?'✕':'☰';mb.setAttribute('aria-expanded',o)};
 mb.onclick=()=>show(m.hidden);m.onclick=()=>show(false);
