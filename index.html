@@ -284,8 +284,8 @@ fieldset label span{flex:1;min-width:0}fieldset input{width:18px;height:18px;fle
 </div>
 
 <h2 id="featured">featured projects</h2>
-<div class="card"><h3>SpecialPages</h3><p>Personalized websites, website templates, business sites and landing pages.</p></div>
-<div class="card"><h3>Zenvora Digital</h3><p>Digital products and marketing resources.</p></div>
+<div class="card"><h3>SpecialPages</h3><p>My main brand: custom websites, landing pages, occasion websites and order management.</p></div>
+<div class="card"><h3>Zenvora Digital</h3><p>My digital ebook store, including 50 AI Marketing Plays.</p></div>
 
 <p style="text-align:center"><a href="#projects">view more</a></p>
 
@@ -474,14 +474,14 @@ document.getElementById('theme').onclick=()=>{
 
 // Your projects: the counts at the top are worked out from this list
 const projects=[
- {name:'Orders',text:'A custom orders, payment and tracking website.',tags:['Official Website'],site:'https://specialpages.vercel.app/',image:'assets/projects/orders.jpg'},
+ {name:'SpecialPages',text:'My main brand: custom websites with order management, payment tracking and an admin dashboard.',tags:['Official Website','Websites','Orders'],site:'https://specialpages.vercel.app/',image:'assets/projects/orders.jpg'},
+ {name:'Zenvora Digital',text:'My digital ebook store, including 50 AI Marketing Plays, with cart and Razorpay checkout.',tags:['Digital products','Ebooks','Razorpay'],site:'https://specialpages.in',image:'assets/projects/zenvora-digital.jpg'},
  {name:'Just Because',text:'A heartfelt surprise website for someone special.',tags:['Personal Website'],site:'https://specialpages.github.io/Just-because-/',image:'assets/projects/just-because.jpg'},
  {name:'Until Always',text:'A personal memory website experience.',tags:['Memory Website'],site:'https://specialpages.github.io/Until-Always/',image:'assets/projects/until-always.jpg'},
  {name:'Fuzzy Octo',text:'A playful creative interactive website experience.',tags:['Creative Website'],site:'https://specialpages.github.io/fuzzy-octo/',image:'assets/projects/fuzzy-octo.jpg'},
  {name:'Anime Style',text:'An anime-inspired interactive website experience.',tags:['Anime Inspired'],site:'https://specialpages.github.io/anime-style-/',image:'assets/projects/anime-style.jpg'},
  {name:'Scrapbook Style',text:'A digital scrapbook with notes, photos and memories.',tags:['Scrapbook'],site:'https://specialpages.github.io/Scrapbook-style-/',image:'assets/projects/scrapbook.jpg',passcode:'1408'},
- {name:'Anniversary',text:'A celebration and memories website.',tags:['Celebration'],site:'https://specialpages.github.io/anniversary/',image:'assets/projects/anniversary.jpg'},
- {name:'SpecialPages',text:'My official creative brand and services website.',tags:['Official Website'],site:'https://specialpages.in',image:'assets/projects/specialpages.jpg'}
+ {name:'Anniversary',text:'A celebration and memories website.',tags:['Celebration'],site:'https://specialpages.github.io/anniversary/',image:'assets/projects/anniversary.jpg'}
 ];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 const statValues={total:projects.length,ventures:2,ebooks:1,services:4};
